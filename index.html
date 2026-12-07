@@ -1,0 +1,920 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohamed Mansour — Civil Technical Office Engineer</title>
+<style>
+:root{--bg:#17110d;--tx:#f1e6d8;--mu:#e6d3bb;--dm:#c2a789;--ac:#e8a35c;--ln:#3a2a1d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font-family:'Noto Sans',Arial,sans-serif;overflow:hidden}
+.stage{position:fixed;inset:0;overflow:hidden;background:#150f0b}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene-m{display:none}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.22;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.5'/></svg>")}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at 56% 48%,transparent 42%,rgba(10,7,4,.62) 100%)}
+.hero-txt{position:absolute;left:6vw;top:13vh;z-index:6;max-width:42vw}
+.hero-txt::before{content:"";position:absolute;inset:-8% -12% -12% -14%;background:radial-gradient(ellipse at 28% 45%,rgba(20,14,10,.92) 0%,rgba(20,14,10,.72) 45%,rgba(20,14,10,0) 78%);z-index:-1}
+.k{font-size:12px;letter-spacing:.34em;color:var(--ac);font-weight:600;display:flex;align-items:center;gap:14px}
+.k::before{content:"";width:46px;height:1px;background:var(--ac);opacity:.7}
+h1{font-family:'Noto Serif',Georgia,serif;font-weight:900;font-size:clamp(54px,7.6vw,116px);line-height:.88;letter-spacing:-.035em;margin:16px 0 0}
+h1 i{font-weight:400;color:var(--ac);font-style:italic}
+.sub{margin-top:20px;font-family:'Noto Serif',serif;font-size:clamp(15px,1.1vw,18px);line-height:1.55;color:var(--mu);max-width:31vw}
+.rule{margin-top:24px;display:flex;gap:30px;align-items:flex-end}
+.rule b{font-family:'Noto Serif',serif;font-size:clamp(24px,2.1vw,32px);line-height:1;display:block}
+.hero-txt .rule{background:rgba(16,11,7,.66);padding:12px 16px;border-radius:2px;display:inline-flex}
+.rule span{display:block;margin-top:6px;font-size:10px;letter-spacing:.2em;color:var(--mu);text-shadow:0 1px 8px rgba(0,0,0,.95)}
+.dock{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:7;display:flex;gap:4px;padding:8px;border-radius:22px;
+background:rgba(28,19,13,.82);border:1px solid rgba(232,163,92,.28);backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.dock button{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:104px;padding:11px 14px 9px;border:0;border-radius:15px;background:transparent;color:var(--mu);cursor:pointer;font:inherit;font-size:11px;font-weight:600;letter-spacing:.12em;transition:background .25s,color .25s,transform .25s}
+.dock button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dock button:hover{color:#fff3e4;transform:translateY(-2px)}
+.dock button.on{background:rgba(232,163,92,.18);color:#ffcf9a}
+.hint{position:absolute;right:6vw;bottom:32px;z-index:6;font-size:10px;letter-spacing:.24em;color:var(--dm);opacity:.7}
+@keyframes drift{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
+@keyframes drift2{from{transform:translateX(34px)}to{transform:translateX(-34px)}}
+@keyframes sway{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
+@keyframes bob{from{transform:translateY(-8px)}to{transform:translateY(5px)}}
+@keyframes breathe{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:.9}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}18%{opacity:.75}100%{transform:translate(30px,-150px);opacity:0}}
+.c1{animation:drift 58s ease-in-out infinite alternate}
+.c2{animation:drift2 74s ease-in-out infinite alternate}
+.c3{animation:drift 88s ease-in-out infinite alternate}
+.jib{transform-origin:1246px 132px;animation:sway 14s ease-in-out infinite alternate}
+.hook{animation:bob 8s ease-in-out infinite alternate}
+.man{animation:breathe 5.5s ease-in-out infinite alternate}
+.lamp{animation:glow 7s ease-in-out infinite}
+.dl{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 2.6s cubic-bezier(.4,.1,.2,1) forwards}
+.mote{animation:mote 10s linear infinite}
+
+
+/* hotspots */
+.hot{cursor:pointer}
+.hot .ring{fill:rgba(232,163,92,0);stroke:#f0b268;stroke-width:1.4;stroke-dasharray:6 6;opacity:0;transition:opacity .25s}
+.hot .lb{font-family:'Noto Sans',Arial,sans-serif;font-size:15px;letter-spacing:.22em;fill:#17110d;opacity:0;transition:opacity .25s}
+.hot .lbg{fill:#e8a35c;opacity:0;transition:opacity .25s}
+.hot:hover .ring{opacity:.85}
+.hot:hover .lb,.hot:hover .lbg{opacity:1}
+.stage{transition:transform .7s cubic-bezier(.22,.75,.2,1),filter .7s}
+.stage.zoom{transform:scale(1.07)}
+.pick{position:absolute;left:50%;bottom:152px;transform:translateX(-50%);z-index:7;font-size:11px;letter-spacing:.26em;color:var(--ac);opacity:.9;transition:opacity .3s}
+body.scene-open .pick{opacity:0}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.sc.enter .in2{animation:rise .55s cubic-bezier(.22,.75,.2,1) both}
+.sc.enter .diary .node,.sc.enter .sheet,.sc.enter .tool{animation:rise .5s cubic-bezier(.22,.75,.2,1) both}
+.sc.enter .diary .node:nth-child(2){animation-delay:.08s}
+.sc.enter .diary .node:nth-child(3){animation-delay:.16s}
+.sc.enter .diary .node:nth-child(4){animation-delay:.24s}
+.sc.enter .sheet:nth-child(2){animation-delay:.08s}
+.sc.enter .sheet:nth-child(3){animation-delay:.16s}
+.sc.enter .tool:nth-child(2){animation-delay:.06s}
+.sc.enter .tool:nth-child(3){animation-delay:.12s}
+.sc.enter .tool:nth-child(4){animation-delay:.18s}
+.sc.enter .tool:nth-child(5){animation-delay:.24s}
+/* ---------- scene sections ---------- */
+.sc{position:fixed;inset:0;z-index:4;display:none;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 0%,#2c1b10 0,#150f0b 60%)}
+.sc.on{display:block}
+body.scene-open .hero-txt,body.scene-open .hint{display:none}
+.sc .art{position:absolute;right:1vw;top:5vh;width:30vw;max-width:430px;opacity:.15;pointer-events:none}
+@media (max-width:820px){.sc .art{width:52vw;opacity:.09;top:3vh;right:-4vw}}
+
+.sc .in2{max-width:1220px;margin:0 auto;padding:8vh 5vw 120px;min-height:100%;display:flex;flex-direction:column;justify-content:safe center}
+.eyebrow{font-size:11px;letter-spacing:.34em;color:var(--ac);font-weight:600;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--ac);opacity:.7}
+h2{font-family:'Noto Serif',Georgia,serif;font-weight:900;font-size:clamp(38px,5vw,74px);line-height:.95;letter-spacing:-.03em;margin:16px 0 0}
+h2 i{font-weight:400;color:var(--ac);font-style:italic}
+.lead{margin-top:18px;font-family:'Noto Serif',serif;font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:var(--mu);max-width:620px}
+.note{margin-top:14px;font-size:12.5px;color:var(--dm);letter-spacing:.02em}
+/* experience */
+#experience h2{font-size:clamp(34px,4.2vw,62px)}
+#toolbox .in2{padding-bottom:190px}
+.exp{display:grid;grid-template-columns:1.02fr .98fr;gap:6vw;align-items:center;margin-top:6vh}
+.diary{position:relative;padding-left:34px}
+.diary::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:linear-gradient(#e8a35c,rgba(232,163,92,.12))}
+.node{position:relative;margin-bottom:26px;padding:18px 22px;background:rgba(38,25,16,.72);border:1px solid rgba(232,163,92,.22)}
+.node::before{content:"";position:absolute;left:-31px;top:26px;width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px rgba(232,163,92,.16)}
+.node b{display:block;font-family:'Noto Serif',serif;font-size:19px;margin-bottom:6px}
+.node span{font-size:13px;line-height:1.55;color:var(--dm)}
+.node em{font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--ac);display:block;margin-bottom:8px}
+/* projects */
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:6vh}
+.sheet{background:rgba(30,20,13,.78);border:1px solid rgba(232,163,92,.22);padding:14px;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.sheet:hover{transform:translateY(-8px);border-color:rgba(232,163,92,.55)}
+.sheet .shot{position:relative;overflow:hidden;aspect-ratio:4/3;background:#0f0b08}
+.sheet .shot img{width:100%;height:100%;object-fit:cover;filter:sepia(.55) saturate(1.1) contrast(1.05) brightness(.62) hue-rotate(-8deg);transition:transform 1s,filter .5s}
+.sheet:hover .shot img{transform:scale(1.05);filter:sepia(.3) contrast(1.1) brightness(.85)}
+.sheet .zoom{position:absolute;right:10px;bottom:10px;width:42%;border:1.5px solid var(--ac);box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.sheet .zoom img{display:block;aspect-ratio:4/3;object-fit:cover;filter:none}
+.sheet .tag{position:absolute;left:10px;top:10px;font-size:9px;letter-spacing:.24em;background:rgba(21,15,11,.85);color:var(--ac);padding:5px 8px}
+.sheet .n{font-family:'Noto Serif',serif;font-size:34px;color:transparent;-webkit-text-stroke:1.2px var(--ac);line-height:1;margin:16px 0 8px}
+.sheet h3{font-family:'Noto Serif',serif;font-size:20px;margin-bottom:8px}
+.sheet p{font-size:13.5px;line-height:1.6;color:var(--dm)}
+/* toolbox */
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:7vh}
+.tool{border:1px solid rgba(232,163,92,.22);background:rgba(30,20,13,.7);padding:26px 18px;text-align:center;transition:.4s;font:inherit;color:inherit;cursor:pointer;position:relative;width:100%;display:block;appearance:none}
+.tool .tick{position:absolute;top:10px;right:11px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(232,163,92,.45);color:var(--ac);font-style:normal;font-size:14px;line-height:20px;text-align:center;opacity:.6;transition:.3s}
+.tool.on{border-color:var(--ac);background:rgba(232,163,92,.14);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.tool.on .tick{background:var(--ac);color:#17110d;border-color:var(--ac);opacity:1}
+.reqpanel{margin-top:22px;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#1d140e;border:1px solid rgba(232,163,92,.55);box-shadow:0 18px 44px rgba(0,0,0,.5);padding:16px 18px 16px}
+.reqpanel[hidden]{display:none}
+.rq-head,.rq-items{grid-column:1 / -1}
+.rq-head{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;letter-spacing:.26em;color:var(--ac)}
+.rq-head button{background:none;border:0;color:var(--dm);font:inherit;font-size:9.5px;letter-spacing:.2em;cursor:pointer;padding:2px}
+.rq-head button:hover{color:var(--tx)}
+.rq-items{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.rq-chip{font-size:11.5px;color:var(--mu);background:rgba(232,163,92,.12);border:1px solid rgba(232,163,92,.35);padding:5px 9px;cursor:pointer}
+.rq-chip:hover{border-color:var(--ac);color:var(--tx)}
+.rq-btn{display:block;text-align:center;text-decoration:none;margin-top:2px;background:var(--ac);color:#17110d;font-size:13px;font-weight:600;letter-spacing:.04em;padding:11px 12px;margin-top:8px}
+.rq-btn:hover{background:#f3b374}
+.rq-btn.ghost{background:transparent;color:var(--mu);border:1px solid rgba(232,163,92,.45);font-weight:500}
+.rq-btn.ghost:hover{color:var(--tx);border-color:var(--ac)}
+
+.tool:hover{border-color:rgba(232,163,92,.6);transform:translateY(-6px)}
+.tool svg{width:46px;height:46px;stroke:var(--ac);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.tool b{display:block;font-family:'Noto Serif',serif;font-size:17px;color:var(--tx)}
+.tool span{display:block;margin-top:6px;font-size:9.5px;letter-spacing:.2em;color:var(--dm)}
+
+.plist{margin-top:5vh;display:grid;gap:14px;max-width:900px}
+.prow{display:grid;grid-template-columns:300px 1fr;gap:22px;padding:16px;border:1px solid rgba(232,163,92,.22);background:rgba(30,20,13,.6);position:relative;align-items:center}
+.pimg{overflow:hidden;border:1px solid rgba(232,163,92,.28);aspect-ratio:16/10;background:#0f0b08}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.86) contrast(1.05);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .5s}
+.prow:hover .pimg img{transform:scale(1.04);filter:saturate(1) brightness(1) contrast(1.02)}
+.ptx{display:grid;gap:6px}
+@media (max-width:820px){.prow{grid-template-columns:1fr;gap:14px;padding:14px}.pimg{aspect-ratio:16/9}}
+.prow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac);opacity:.65}
+.pn{font-family:'Noto Serif',serif;font-size:20px}
+.pm{font-size:9.5px;letter-spacing:.24em;color:var(--ac)}
+.pd{font-size:13px;line-height:1.6;color:var(--dm);margin-top:4px}
+.sub2{margin-top:5vh;font-size:10.5px;letter-spacing:.3em;color:var(--dm)}
+.phone-wrap{position:relative}
+.phone-btn{display:flex;align-items:center;gap:14px;width:100%;text-decoration:none;color:#17110d;background:var(--ac);border:1px solid var(--ac);padding:15px 18px;font:inherit;font-size:14px;font-weight:600;letter-spacing:.04em;cursor:pointer;text-align:left}
+.num{direction:ltr;unicode-bidi:isolate;text-align:left}
+.phone-menu{display:none;gap:8px;margin-top:8px}
+.phone-menu.open{display:flex}
+.phone-menu a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 12px;color:var(--mu);text-decoration:none;font-size:13px;letter-spacing:.02em;border:1px solid rgba(232,163,92,.5);background:#241710}
+.phone-menu a:hover{background:rgba(232,163,92,.16);color:var(--tx)}
+.phone-menu svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6}
+/* contact */
+.cnt{display:grid;grid-template-columns:1.15fr .85fr;gap:6vw;align-items:center;margin-top:4vh}
+.cnt .big{font-family:'Noto Serif',serif;font-weight:900;font-size:clamp(38px,5.6vw,84px);line-height:.94;letter-spacing:-.03em}
+.cnt .big i{font-weight:400;color:var(--ac);font-style:italic}
+.links{display:flex;flex-direction:column;gap:12px;margin-top:32px;max-width:460px}
+.links a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--mu);border:1px solid rgba(232,163,92,.26);padding:15px 18px;font-size:14px;letter-spacing:.04em;transition:.3s}
+.links a:first-child{background:var(--ac);color:#17110d;border-color:var(--ac);font-weight:600}
+.links a:hover{background:var(--tx);color:#17110d;border-color:var(--tx)}
+.links svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+.cnt .pic{width:min(320px,100%);filter:drop-shadow(0 24px 44px rgba(0,0,0,.6));justify-self:center}
+.foot{margin-top:7vh;display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.22em;color:var(--dm);border-top:1px solid rgba(232,163,92,.16);padding-top:18px}
+@media (max-width:820px){
+ .sc .in2{padding:7vh 6vw 130px}
+ .exp,.cnt{grid-template-columns:1fr;gap:34px}
+ .sheets{grid-template-columns:1fr;gap:20px}
+ .tools{grid-template-columns:1fr 1fr;gap:12px}
+ .tool svg{width:36px;height:36px}
+ .foot{flex-direction:column;gap:8px}
+}
+@media (max-width:820px){
+ .scene-d{display:none}.scene-m{display:block}
+ .hero-txt{top:auto;bottom:118px;left:0;right:0;max-width:none;padding:0 22px}
+ .k{font-size:10px;letter-spacing:.28em;gap:10px}
+ .k::before{width:26px}
+ h1{font-size:clamp(40px,11.6vw,58px);margin-top:12px}
+ .sub{margin-top:14px;font-size:14px;max-width:none}
+ .rule{margin-top:18px;gap:16px}
+ .rule b{font-size:20px}.rule span{font-size:8.5px;letter-spacing:.14em}
+ .dock{width:calc(100% - 24px);justify-content:space-between;gap:0;padding:6px;bottom:14px;border-radius:18px}
+ .dock button{min-width:0;flex:1;padding:9px 1px 7px;font-size:8.5px;letter-spacing:.04em;font-weight:600}
+ .dock button svg{width:19px;height:19px}
+ .hint{display:none}
+ .pick{display:none}
+}
+
+#contact .foot{margin-top:3vh}
+#contact .in2{padding-bottom:210px}
+@media (max-width:820px){
+ #contact .in2{padding:5vh 6vw 200px}
+ #contact .cnt{margin-top:1vh;gap:12px}
+ #contact .cnt .big{font-size:clamp(28px,8.6vw,36px);line-height:1.02}
+ #contact .links{margin-top:14px;gap:7px}
+ #contact .links a{padding:10px 14px;font-size:12.5px}
+ #contact .links svg{width:16px;height:16px}
+ #contact .foot{margin-top:1vh;padding-top:9px;font-size:9px;letter-spacing:.16em}
+ #contact .cnt .pic{width:auto;height:min(320px,31vh,calc(100vh - 520px));max-width:50vw}
+}
+@media(max-width:900px){#contact .in2{padding-bottom:210px}#contact .foot{margin-top:3vh}}
+.pdfbtn{display:inline-block;margin-top:14px;border:1px solid var(--ac);color:var(--ac);text-decoration:none;font-size:12px;letter-spacing:.14em;padding:11px 18px}
+.pdfbtn:hover{background:var(--ac);color:#17110d}
+.filesNote{color:var(--mut);font-size:13px;line-height:1.5;margin:0 0 16px;max-width:620px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fitem{display:block;border:1px solid rgba(232,163,92,.28);padding:14px 16px;text-decoration:none;color:var(--fg);transition:border-color .2s,background .2s}
+.fitem:hover{border-color:var(--ac);background:rgba(232,163,92,.06)}
+.fitem b{display:block;font-size:14px;font-weight:600;color:var(--ac)}
+.fitem span{display:block;font-size:12.5px;color:var(--fg);opacity:.8;margin-top:4px;line-height:1.45}
+.fitem em{display:block;direction:ltr;text-align:left;font-style:normal;font-size:11px;letter-spacing:.1em;color:var(--mut);margin-top:8px}
+@media(max-width:820px){.files{grid-template-columns:1fr}}
+.langbtn{position:fixed;top:22px;right:26px;z-index:30;background:rgba(29,20,14,.85);border:1px solid rgba(232,163,92,.55);color:var(--ac);font:inherit;font-size:11px;font-weight:600;letter-spacing:.18em;padding:9px 14px;cursor:pointer}
+.langbtn:hover{background:var(--ac);color:#17110d}
+html[dir="rtl"] body{font-family:'Noto Kufi Arabic','Noto Sans',Arial,sans-serif}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] .big,html[dir="rtl"] .pn,html[dir="rtl"] .sheet h3,html[dir="rtl"] .node b,html[dir="rtl"] .tool b,html[dir="rtl"] .rq-btn,html[dir="rtl"] .langbtn{font-family:'Noto Kufi Arabic','Noto Serif',serif}
+html[dir="rtl"] .hero-txt{left:auto;right:6vw}
+html[dir="rtl"] .hero-txt::before{background:radial-gradient(ellipse at 72% 45%,rgba(20,14,10,.92) 0%,rgba(20,14,10,.72) 45%,rgba(20,14,10,0) 78%)}
+html[dir="rtl"] .hint{right:auto;left:6vw}
+html[dir="rtl"] .langbtn{right:auto;left:26px}
+html[dir="rtl"] .sc .art{right:auto;left:1vw}
+html[dir="rtl"] .fitem em{text-align:right}
+html[dir="rtl"] .sub,html[dir="rtl"] .lead{max-width:36vw}
+html[dir="rtl"] .rule b{direction:ltr;unicode-bidi:isolate;text-align:right}
+html[dir="rtl"] .rule{justify-content:flex-end}
+html[dir="rtl"] .hero-txt{max-width:46vw;right:8vw}
+html[dir="rtl"] .hero-txt h1{font-size:clamp(44px,6.1vw,90px);letter-spacing:0;line-height:1.06}
+html[dir="rtl"] .rule span{letter-spacing:0;white-space:nowrap;margin-top:9px;font-size:11px;line-height:1.4}
+html[dir="rtl"] .rule{gap:26px}
+.rule b{white-space:nowrap}
+@media (max-width:820px){.hero-txt .k{background:rgba(18,12,8,.8);padding:6px 10px;display:inline-flex;border-radius:2px}
+ html[dir="rtl"] .rule{gap:12px;justify-content:space-between;align-items:flex-start}
+ html[dir="rtl"] .rule b{font-size:17px}
+ html[dir="rtl"] .rule span{font-size:8px;line-height:1.3}
+ .hero-txt::before{inset:-16% -8% -8% -8%;background:linear-gradient(to top,rgba(18,12,8,.96) 0%,rgba(18,12,8,.86) 48%,rgba(18,12,8,0) 100%)}}
+@media (max-width:820px){html[dir="rtl"] .sub,html[dir="rtl"] .lead{max-width:none}}
+</style></head><body>
+<div class="stage">
+<svg class="scene scene-d" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-label="Illustrated construction site: a concrete frame, a tower crane and a drafting table">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#120c08"/><stop offset=".38" stop-color="#2a1a10"/>
+    <stop offset=".72" stop-color="#4d2f18"/><stop offset=".9" stop-color="#3a2313"/><stop offset="1" stop-color="#1b120c"/>
+  </linearGradient>
+  <radialGradient id="sunglow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ffc078" stop-opacity=".55"/><stop offset=".4" stop-color="#e08f45" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#e08f45" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#f6c184" stop-opacity=".55"/><stop offset="1" stop-color="#f6c184" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="lampcone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffd39b" stop-opacity=".5"/><stop offset="1" stop-color="#ffd39b" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="groundfill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a2413"/><stop offset=".35" stop-color="#1e140d"/><stop offset="1" stop-color="#120c08"/>
+  </linearGradient>
+  <linearGradient id="slabfill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8a7561" stop-opacity=".95"/><stop offset=".5" stop-color="#4b4036" stop-opacity=".95"/><stop offset="1" stop-color="#2b241d" stop-opacity=".98"/>
+  </linearGradient>
+  <linearGradient id="colfill" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#231c17"/><stop offset=".35" stop-color="#6d5c4b"/><stop offset=".62" stop-color="#93806a"/><stop offset="1" stop-color="#2b241d"/>
+  </linearGradient>
+  <pattern id="hatch" width="10" height="10" patternTransform="rotate(40)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="10" stroke="#b9814a" stroke-width="1.1" stroke-opacity=".5"/>
+  </pattern>
+  <pattern id="rebar" width="15" height="15" patternUnits="userSpaceOnUse">
+    <path d="M0 7.5h15" stroke="#c98a4e" stroke-width="1" stroke-opacity=".55"/>
+    <path d="M7.5 0v15" stroke="#c98a4e" stroke-width=".8" stroke-opacity=".3"/>
+  </pattern>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".014" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  <linearGradient id="scrim" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#150f0b" stop-opacity=".96"/>
+    <stop offset=".34" stop-color="#150f0b" stop-opacity=".84"/>
+    <stop offset=".54" stop-color="#150f0b" stop-opacity=".3"/>
+    <stop offset="1" stop-color="#150f0b" stop-opacity="0"/>
+  </linearGradient>
+ </defs>
+
+ <rect width="1440" height="900" fill="url(#sky)"/>
+ <ellipse cx="900" cy="470" rx="430" ry="360" fill="url(#sunglow)"/>
+ <circle cx="900" cy="470" r="118" fill="#f0ad63" opacity=".10"/>
+ <circle cx="900" cy="470" r="118" fill="none" stroke="#f5c184" stroke-width="1" opacity=".35"/>
+
+ <rect x="0" y="0" width="800" height="900" fill="url(#scrim)"/>
+
+ <!-- clouds (drawn) -->
+ <g filter="url(#rough)" stroke="#f7dcba" fill="none" stroke-linecap="round" opacity=".34">
+  <g class="c1">
+   <path d="M96 214q30-40 74-16 22-34 66-14 30-26 62 4 26-6 40 18" stroke-width="1.7"/>
+   <path d="M120 236q58-22 120 2" stroke-width="1.1" opacity=".6"/>
+  </g>
+  <g class="c2">
+   <path d="M690 132q36-38 80-12 26-34 72-12 34-18 58 12" stroke-width="1.6"/>
+   <path d="M716 154q60-22 124 2" stroke-width="1" opacity=".55"/>
+  </g>
+  <g class="c3">
+   <path d="M400 300q26-28 60-8 20-26 52-6" stroke-width="1.3" opacity=".7"/>
+  </g>
+  <g class="c2">
+   <path d="M1080 258q26-26 58-6 20-24 50-6" stroke-width="1.3" opacity=".55"/>
+  </g>
+ </g>
+
+ <!-- far skyline -->
+ <g filter="url(#rough)">
+  <g fill="#241610" stroke="#8a5a30" stroke-width="1" opacity=".9">
+   <path d="M0 700V604h58v-40h52v136M110 700V648h76v52M186 700V572h48v-28h38v156M272 700V630h88v70"/>
+   <path d="M360 700V590h42v110M402 700V638h68v62M470 700V556h34v-24h32v168"/>
+   <path d="M1150 700V612h54v-32h46v120M1250 700V650h60v50M1310 700V594h50v-26h38v132"/>
+  </g>
+  <g stroke="#d79a5c" stroke-width=".9" opacity=".3">
+   <path d="M18 630h22M36 656h20M206 606h22M300 662h24M384 620h22M486 596h18M1174 644h22M1332 630h20"/>
+  </g>
+ </g>
+
+ <!-- CRANE (behind building) -->
+ <g filter="url(#rough)" stroke="#d99a58" fill="none" opacity=".9">
+  <g stroke-width="1.8">
+   <path d="M1222 150v550M1272 150v550"/>
+   <path d="M1222 150l50 58M1272 150l-50 58M1222 208l50 58M1272 208l-50 58M1222 266l50 58M1272 266l-50 58M1222 324l50 58M1272 324l-50 58M1222 382l50 58M1272 382l-50 58M1222 440l50 58M1272 440l-50 58M1222 498l50 58M1272 498l-50 58M1222 556l50 58M1272 556l-50 58M1222 614l50 58M1272 614l-50 58"/>
+  </g>
+  <g class="jib">
+   <g stroke-width="1.7">
+    <path d="M1246 150H846M1246 150h170"/>
+    <path d="M1246 150l-30-30H846l-26 30M1246 150l-24-30h150l44 30"/>
+    <path d="M1246 150v-52M1246 98h-34M1246 98h34"/>
+    <rect x="1392" y="136" width="46" height="30" rx="2"/>
+    <path d="M1230 150h30v26h-30z"/>
+    <path d="M868 150v16M900 150v13M940 150v15M990 150v13M1040 150v15M1090 150v13M1140 150v15M1190 150v13"/>
+   </g>
+   <g class="hook">
+    <path d="M1002 150v228" stroke-width="1.2"/>
+    <path d="M988 378h28l-14 14z" stroke-width="1.5"/>
+    <path d="M990 392q12 18 24 0" stroke-width="1.3"/>
+    <g stroke-width="1.4">
+     <path d="M948 470h108M948 492h108"/>
+     <circle cx="962" cy="481" r="9"/><circle cx="986" cy="481" r="9"/><circle cx="1010" cy="481" r="9"/><circle cx="1034" cy="481" r="9"/>
+     <path d="M1002 406l-40 64M1002 406l40 64" stroke-width="1.1" opacity=".8"/>
+    </g>
+   </g>
+  </g>
+  <path d="M1206 700h84" stroke-width="2.2"/>
+ </g>
+
+ <!-- BUILDING under construction -->
+ <g filter="url(#rough)" transform="translate(58,0)">
+  <!-- slabs -->
+  <g>
+   <path d="M520 690h420v-22H520z" fill="url(#slabfill)" stroke="#e6a862" stroke-width="1.6"/>
+   <path d="M520 470h420v-20H520z" fill="url(#slabfill)" stroke="#e6a862" stroke-width="1.5"/>
+   <path d="M520 356h420v-20H520z" fill="url(#slabfill)" stroke="#e6a862" stroke-width="1.4"/>
+   <path d="M520 244h420v-20H520z" fill="url(#slabfill)" stroke="#e6a862" stroke-width="1.3" opacity=".92"/>
+  </g>
+  <!-- columns -->
+  <g stroke="#e6a862" stroke-width="1.6">
+   <path d="M534 690V224h20v466z" fill="url(#colfill)"/>
+   <path d="M670 690V224h20v466z" fill="url(#colfill)"/>
+   <path d="M806 690V224h20v466z" fill="url(#colfill)"/>
+   <path d="M906 690V224h18v466z" fill="url(#colfill)"/>
+  </g>
+  <!-- floor bays: openings + rebar cages -->
+  <g stroke="#c98a4e" stroke-width="1" opacity=".8">
+   <path d="M554 244v-84M588 244v-84M622 244v-84M656 244v-84M690 244v-84M724 244v-84M758 244v-84M792 244v-84M826 244v-84M860 244v-84M894 244v-84"/>
+  </g>
+  <g fill="url(#rebar)" opacity=".5">
+   <rect x="556" y="248" width="330" height="88" stroke="none"/>
+   <rect x="556" y="360" width="330" height="90" stroke="none"/>
+   <rect x="556" y="474" width="330" height="194" stroke="none"/>
+  </g>
+  <!-- formwork props under slabs -->
+  <g stroke="#b9814a" stroke-width="1.1" opacity=".6">
+   <path d="M566 474v194M614 474v194M662 474v194M710 474v194M758 474v194M806 474v194M854 474v194"/>
+   <path d="M566 560l48 40M662 560l48 40M758 560l48 40M854 560l-48 40M614 640l48 28M710 640l48 28M806 640l48 28"/>
+  </g>
+  <!-- rebar bundle on top -->
+  <g stroke="#e6a862" stroke-width="1.3" opacity=".9">
+   <path d="M556 224h330"/>
+   <path d="M566 224v-16M598 224v-16M630 224v-16M662 224v-16M694 224v-16M726 224v-16M758 224v-16M790 224v-16M822 224v-16M854 224v-16"/>
+  </g>
+  <!-- dimension line -->
+  <g stroke="#e0b183" stroke-width=".9" opacity=".65">
+   <path d="M486 244v446M478 244h16M478 690h16"/>
+   <path d="M486 690v34M486 724h-14M486 724h14"/>
+  </g>
+ </g>
+ <g font-family="'Noto Sans',Arial,sans-serif" font-size="9.5" fill="#d3b08a" opacity=".8" letter-spacing="1.6">
+  <text x="510" y="418" transform="rotate(-90 510 418)" font-size="8" letter-spacing="2.2">SLAB LEVEL</text><text x="510" y="500" transform="rotate(-90 510 500)">+167.950</text>
+ </g>
+
+ <!-- ground -->
+ <path d="M0 690h1440v210H0z" fill="url(#groundfill)"/>
+ <path d="M0 690h1440" stroke="#f0b268" stroke-width="1.6" opacity=".6"/>
+ <g stroke="#b9814a" stroke-width="1" opacity=".32">
+  <path d="M30 706l-12 16M96 712l-12 16M160 704l-12 16M230 714l-12 16M300 706l-12 16M372 712l-12 16M444 704l-12 16M520 714l-12 16M592 706l-12 16M664 712l-12 16M736 704l-12 16M808 714l-12 16M880 706l-12 16M952 712l-12 16M1024 704l-12 16M1096 714l-12 16M1168 706l-12 16M1240 712l-12 16M1312 704l-12 16M1384 714l-12 16"/>
+ </g>
+
+ <!-- stacked rebar + cones mid ground -->
+ <g filter="url(#rough)" stroke="#d99a58" fill="none" stroke-width="1.4" opacity=".75">
+  <g>
+   <circle cx="466" cy="726" r="8"/><circle cx="484" cy="726" r="8"/><circle cx="502" cy="726" r="8"/><circle cx="520" cy="726" r="8"/>
+   <circle cx="475" cy="712" r="8"/><circle cx="493" cy="712" r="8"/><circle cx="511" cy="712" r="8"/>
+   <circle cx="484" cy="698" r="8"/><circle cx="502" cy="698" r="8"/>
+  </g>
+  <path d="M452 738h84" stroke-width="1.8"/>
+ </g>
+ <g filter="url(#rough)" stroke="#e8a35c" fill="none" stroke-width="1.3" opacity=".7">
+  <path d="M636 686l-8 26h20l-8-26zM646 712h12"/>
+  <path d="M700 686l-8 26h20l-8-26zM710 712h12" opacity=".8"/>
+ </g>
+
+ <!-- DRAFTING TABLE foreground -->
+ <g filter="url(#rough)">
+  <ellipse class="lamp" cx="250" cy="700" rx="270" ry="130" fill="url(#halo)" opacity=".5"/>
+  <!-- lamp -->
+  <g stroke="#e6a862" fill="none" stroke-width="1.9">
+   <path d="M96 890V470q0-18 18-22l96-22"/>
+   <path d="M210 426l44-10"/>
+   <path d="M254 416l-14-24 40-20 22 30z" stroke-width="1.6"/>
+  </g>
+  <path d="M254 424l-66 240h176z" fill="url(#lampcone)" class="lamp" opacity=".16"/>
+  <!-- trestle legs -->
+  <g stroke="#c98a4e" fill="none" stroke-width="2">
+   <path d="M150 792l-26 84M420 752l30 108M150 792l96-34M420 752l-96 40"/>
+   <path d="M126 884h48M450 868h44" stroke-width="1.6"/>
+  </g>
+  <!-- board -->
+  <g stroke="#f0b268" stroke-width="2.2" fill="#1b120c">
+   <path d="M156 786l232-48 44 104-226 54z"/>
+  </g>
+  <g stroke="#f5c98f" stroke-width="1.1" fill="none" opacity=".95" stroke-linecap="round">
+   <path class="dl" style="animation-delay:.15s" pathLength="100" d="M182 782l196-42"/>
+   <path class="dl" style="animation-delay:.45s" pathLength="100" d="M188 800l186-40"/>
+   <path class="dl" style="animation-delay:.75s" pathLength="100" d="M194 818l176-38"/>
+   <path class="dl" style="animation-delay:1.05s" pathLength="100" d="M200 836l160-34"/>
+  </g>
+  <!-- plan drawing on the sheet -->
+  <g stroke="#e8a35c" stroke-width="1.2" fill="none" opacity=".95">
+   <path class="dl" style="animation-delay:1.35s" pathLength="100" d="M232 764v86M280 754v86M328 744v86"/>
+   <path class="dl" style="animation-delay:1.6s" pathLength="100" d="M226 786h130M226 812h130"/>
+   <path class="dl" style="animation-delay:1.9s" pathLength="100" d="M226 786l44 26 48-26 38 26"/>
+  </g>
+  <!-- scale ruler + mug -->
+  <g stroke="#f0b268" stroke-width="1.3" fill="none">
+   <path d="M300 852l86-20"/>
+   <path d="M318 848v6M336 844v6M354 840v6M372 836v6"/>
+  </g>
+  <g stroke="#e6a862" stroke-width="1.4" fill="none">
+   <path d="M440 828v26a14 14 0 0028 0v-26z"/>
+   <path d="M468 833q17 7 0 17"/>
+   <path d="M446 820q6-8 0-16M459 820q6-8 0-16" opacity=".4"/>
+  </g>
+  <!-- rolled drawings leaning -->
+  <g stroke="#d99a58" fill="none" stroke-width="1.4" opacity=".8">
+   <path d="M496 884l-10-96M516 884l-4-92M536 884l2-88"/>
+   <ellipse cx="486" cy="884" rx="6" ry="3"/>
+  </g>
+ </g>
+
+ <!-- CHARACTER -->
+ <g class="man">
+  <ellipse cx="1082" cy="818" rx="126" ry="22" fill="#000" opacity=".5"/>
+  <ellipse cx="1082" cy="560" rx="230" ry="270" fill="url(#halo)" opacity=".32"/>
+  <g class="flipman"><image href="img/mohamed-cartoon.png" x="930" y="212" width="300" height="612" preserveAspectRatio="xMidYMax meet"/></g>
+ </g>
+
+
+ <!-- hotspots -->
+ <g class="hot" data-go="1">
+  <rect class="ring" x="1196" y="86" width="196" height="620" rx="10"/>
+  <g class="lbg"><rect x="1236" y="60" width="150" height="26" rx="13"/></g>
+  <text class="lb" x="1311" y="78" text-anchor="middle">EXPERIENCE</text>
+  <rect x="1196" y="86" width="196" height="620" fill="transparent"/>
+ </g>
+ <g class="hot" data-go="2">
+  <rect class="ring" x="536" y="200" width="440" height="500" rx="10"/>
+  <g class="lbg"><rect x="680" y="170" width="132" height="26" rx="13"/></g>
+  <text class="lb" x="746" y="188" text-anchor="middle">PROJECTS</text>
+  <rect x="536" y="200" width="440" height="500" fill="transparent"/>
+ </g>
+ <g class="hot" data-go="3">
+  <rect class="ring" x="60" y="600" width="420" height="290" rx="10"/>
+  <g class="lbg"><rect x="196" y="570" width="120" height="26" rx="13"/></g>
+  <text class="lb" x="256" y="588" text-anchor="middle">TOOLBOX</text>
+  <rect x="60" y="600" width="420" height="290" fill="transparent"/>
+ </g>
+ <g class="hot" data-go="4">
+  <rect class="ring" x="930" y="200" width="300" height="630" rx="10"/>
+  <g class="lbg"><rect x="1010" y="172" width="120" height="26" rx="13"/></g>
+  <text class="lb" x="1070" y="190" text-anchor="middle">CONTACT</text>
+  <rect x="930" y="200" width="300" height="630" fill="transparent"/>
+ </g>
+ <!-- motes -->
+ <g fill="#ffd9a8">
+  <circle class="mote" cx="640" cy="600" r="1.7" style="animation-delay:0s"/>
+  <circle class="mote" cx="880" cy="640" r="1.3" style="animation-delay:2.6s"/>
+  <circle class="mote" cx="1180" cy="580" r="1.5" style="animation-delay:4.4s"/>
+  <circle class="mote" cx="420" cy="640" r="1.2" style="animation-delay:6.2s"/>
+ </g>
+</svg>
+
+<svg class="scene scene-m" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-label="Illustrated construction site with Mohamed standing in front">
+ <defs>
+  <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#120c08"/><stop offset=".42" stop-color="#2c1b10"/>
+   <stop offset=".78" stop-color="#54331a"/><stop offset="1" stop-color="#241610"/>
+  </linearGradient>
+  <radialGradient id="msun" cx=".5" cy=".5" r=".5">
+   <stop offset="0" stop-color="#ffc078" stop-opacity=".6"/><stop offset=".45" stop-color="#e08f45" stop-opacity=".24"/><stop offset="1" stop-color="#e08f45" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="mground" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#3a2413"/><stop offset=".4" stop-color="#1c130c"/><stop offset="1" stop-color="#100b07"/>
+  </linearGradient>
+  <linearGradient id="mslab" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#8a7561"/><stop offset=".5" stop-color="#4b4036"/><stop offset="1" stop-color="#2b241d"/>
+  </linearGradient>
+  <pattern id="mrebar" width="13" height="13" patternUnits="userSpaceOnUse">
+   <path d="M0 6.5h13" stroke="#c98a4e" stroke-width=".9" stroke-opacity=".5"/>
+   <path d="M6.5 0v13" stroke="#c98a4e" stroke-width=".7" stroke-opacity=".28"/>
+  </pattern>
+  <filter id="mrough" x="-6%" y="-6%" width="112%" height="112%">
+   <feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="5" result="n"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+ </defs>
+
+ <rect width="390" height="844" fill="url(#msky)"/>
+ <ellipse cx="250" cy="300" rx="200" ry="180" fill="url(#msun)"/>
+ <circle cx="250" cy="300" r="56" fill="none" stroke="#f5c184" stroke-width=".9" opacity=".4"/>
+
+ <g filter="url(#mrough)" stroke="#f7dcba" fill="none" opacity=".32">
+  <g class="c1"><path d="M30 120q20-26 48-10 14-22 42-8 18-16 38 4" stroke-width="1.3"/></g>
+  <g class="c2"><path d="M250 92q22-24 52-8 16-20 44-6" stroke-width="1.2" opacity=".8"/></g>
+ </g>
+
+ <!-- crane -->
+ <g filter="url(#mrough)" stroke="#d99a58" fill="none" opacity=".9">
+  <g stroke-width="1.5">
+   <path d="M312 96v330M338 96v330"/>
+   <path d="M312 96l26 32M338 96l-26 32M312 128l26 32M338 128l-26 32M312 160l26 32M338 160l-26 32M312 192l26 32M338 192l-26 32M312 224l26 32M338 224l-26 32M312 256l26 32M338 256l-26 32M312 288l26 32M338 288l-26 32M312 320l26 32M338 320l-26 32"/>
+  </g>
+  <g class="jib">
+   <path d="M325 96H150M325 96h52" stroke-width="1.5"/>
+   <path d="M325 96l-14-18H150l-12 18M325 96l-10-18h36l20 18" stroke-width="1.3"/>
+   <path d="M186 96v10M212 96v8M238 96v10M264 96v8M290 96v10" stroke-width="1"/>
+  </g>
+  <g class="hook">
+   <path d="M214 96v96" stroke-width="1"/>
+   <path d="M206 192h16l-8 9z" stroke-width="1.3"/>
+   <g stroke-width="1.2"><path d="M186 232h58M186 246h58"/><circle cx="196" cy="239" r="6"/><circle cx="214" cy="239" r="6"/><circle cx="232" cy="239" r="6"/></g>
+  </g>
+  <path d="M302 426h48" stroke-width="1.8"/>
+ </g>
+
+ <!-- building -->
+ <g filter="url(#mrough)" transform="translate(-46,0)">
+  <path d="M150 426h300v-14H150z" fill="url(#mslab)" stroke="#e6a862" stroke-width="1.2"/>
+  <path d="M150 300h300v-13H150z" fill="url(#mslab)" stroke="#e6a862" stroke-width="1.1"/>
+  <path d="M150 196h300v-12H150z" fill="url(#mslab)" stroke="#e6a862" stroke-width="1"/>
+  <g stroke="#e6a862" stroke-width="1.2">
+   <path d="M162 426V182h13v244z" fill="#3a3129"/>
+   <path d="M250 426V182h13v244z" fill="#3a3129"/>
+   <path d="M338 426V182h13v244z" fill="#3a3129"/>
+   <path d="M424 426V182h12v244z" fill="#3a3129"/>
+  </g>
+  <rect x="178" y="198" width="250" height="96" fill="url(#mrebar)" stroke="none" opacity=".45"/>
+  <rect x="178" y="304" width="250" height="118" fill="url(#mrebar)" stroke="none" opacity=".38"/>
+ </g>
+
+ <!-- ground -->
+ <path d="M0 426h390v418H0z" fill="url(#mground)"/>
+ <path d="M0 426h390" stroke="#f0b268" stroke-width="1.3" opacity=".55"/>
+ <g stroke="#b9814a" stroke-width=".9" opacity=".3">
+  <path d="M24 442l-9 12M84 448l-9 12M144 440l-9 12M204 448l-9 12M264 440l-9 12M324 448l-9 12M372 442l-9 12"/>
+ </g>
+
+ <!-- character -->
+ <g class="man">
+  <ellipse cx="196" cy="470" rx="86" ry="14" fill="#000" opacity=".5"/>
+  <ellipse cx="196" cy="330" rx="150" ry="170" fill="url(#msun)" opacity=".35"/>
+  <image href="img/mohamed-cartoon.png" x="96" y="118" width="200" height="352" preserveAspectRatio="xMidYMax meet"/>
+ </g>
+
+
+ <g class="hot" data-go="4">
+  <rect class="ring" x="96" y="118" width="200" height="352" rx="8"/>
+  <rect x="96" y="118" width="200" height="352" fill="transparent"/>
+ </g>
+ <g class="hot" data-go="2">
+  <rect class="ring" x="104" y="170" width="286" height="256" rx="8"/>
+  <rect x="104" y="170" width="286" height="256" fill="transparent"/>
+ </g>
+ <g class="hot" data-go="1">
+  <rect class="ring" x="300" y="60" width="90" height="370" rx="8"/>
+  <rect x="300" y="60" width="90" height="370" fill="transparent"/>
+ </g>
+ <g class="hot" data-go="3">
+  <rect class="ring" x="14" y="380" width="110" height="50" rx="8"/>
+  <rect x="14" y="380" width="110" height="50" fill="transparent"/>
+ </g>
+ <!-- small desk hint bottom-left -->
+ <g filter="url(#mrough)" stroke="#d99a58" fill="none" stroke-width="1.2" opacity=".55">
+  <path d="M18 404l86-18 16 40-84 20z" fill="#1b120c"/>
+  <path d="M26 400l74-16" stroke="#f5c98f" stroke-width=".9"/>
+  <path d="M30 412l66-14" stroke="#f5c98f" stroke-width=".9"/>
+ </g>
+</svg>
+</div>
+
+<div class="vig"></div>
+<div class="grain"></div>
+
+<div class="hero-txt">
+  <div class="k">CIVIL TECHNICAL OFFICE ENGINEER</div>
+  <h1>Mohamed<br><i>Mansour</i></h1>
+  <p class="sub">Shop drawings, bar schedules and quantities, drawn so the site can build straight from the sheet.</p>
+  <div class="rule">
+    <div><b>4+</b><span>YEARS</span></div>
+    <div><b>1,700 t</b><span>REBAR SCHEDULED</span></div>
+    <div><b>ASD 2015</b><span>REVIT · ASD 2015</span></div>
+  </div>
+</div>
+
+
+<section class="sc" id="experience">
+<svg class="art" viewBox="0 0 420 320" fill="none" stroke="#e8a35c" stroke-width="1.6" stroke-linecap="round">
+ <path d="M30 300h360" stroke-width="1.2" opacity=".7"/>
+ <g opacity=".9">
+  <path d="M60 300V150h120v150M180 300V110h120v190M300 300V170h70v130"/>
+  <path d="M60 150h120M180 110h120M300 170h70"/>
+  <path d="M60 200h120M60 250h120M180 160h120M180 210h120M180 260h120M300 220h70M300 260h70"/>
+ </g>
+ <g stroke-width="1.1" opacity=".8">
+  <path d="M40 300V120M34 120h12M34 150h12M34 200h12M34 250h12M34 300h12"/>
+  <path d="M40 300v18M40 318h-12M40 318h12"/>
+ </g>
+ <g stroke-width="1.3" opacity=".75">
+  <circle cx="230" cy="60" r="26"/><path d="M204 60h52M230 34v52"/>
+ </g>
+</svg>
+<div class="in2">
+ <div class="eyebrow">EXPERIENCE</div>
+ <div class="exp">
+  <div>
+   <h2>4+ years of<br><i>drawing it right.</i></h2>
+   <p class="lead">Every bar has a mark, every mark a shape, every shape a place. Beams, columns, rafts and cores, checked for constructability before the site sees them.</p>
+   <div class="rule"><div><b>4+</b><span>YEARS</span></div><div><b>1,700 t</b><span>REBAR SCHEDULED</span></div><div><b>ASD 2015</b><span>REVIT · ASD 2015</span></div></div>
+  </div>
+  <div class="diary">
+   <div class="node"><em>THE OFFICE</em><b>Technical office, 4+ years</b><span>Shop drawings and detailing for reinforced concrete: beams, columns, rafts, cores and tanks.</span></div>
+   <div class="node"><em>THE SHEET</em><b>Drawn to be built</b><span>Sections, bar marks, lengths and spacing set out so a steel fixer can work straight from the drawing.</span></div>
+   <div class="node"><em>THE SCHEDULE</em><b>Bar schedules and quantities</b><span>Bar bending schedules that match the drawing, and steel weights taken off them.</span></div>
+   <div class="node"><em>THE TRAINING</em><b>Diplomas + the software</b><span>Structural design, shop drawing and technical office diplomas (2021–2022). Structure BIM Diploma — Eng. Amr El-Qumairy, in progress. Day to day: ASD 2015 to the Egyptian code, Revit for the model.</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sc" id="projects"><div class="in2">
+ <div class="eyebrow">PROJECTS</div>
+ <h2>Drawings that<br><i>became buildings.</i></h2>
+ <div class="plist">
+  <div class="prow"><div class="pimg"><img src="img/p-pyramids.jpg" alt="Pyramids Mega Mall" loading="lazy"></div><div class="ptx"><div class="pn">Pyramids Mega Mall</div><div class="pm">NEW ADMINISTRATIVE CAPITAL · ELFRANCIA LION GROS</div><div class="pd">Shop drawings, as-built drawings and bar bending schedules. About 1,700 tons of reinforcement scheduled, coordinated with consultants, site and subcontractors.</div></div></div>
+  <div class="prow"><div class="pimg"><img src="img/p-icity.jpg" alt="I-City October Mountain View" loading="lazy"></div><div class="ptx"><div class="pn">I-City October Mountain View</div><div class="pm">6TH OF OCTOBER · AL-SHOROUK CONSTRUCTION</div><div class="pd">Lagoon (35 plots) and Podium 04 (12 plots): shop drawings, RFIs, method statements and BBS. Subcontractor invoices from measured quantities.</div></div></div>
+  <div class="prow"><div class="pimg"><img src="img/p-central.jpg" alt="CENTRAL" loading="lazy"></div><div class="ptx"><div class="pn">CENTRAL</div><div class="pm">NEW CAIRO · CONNECT ENGINEERS GROUP</div><div class="pd">Structural shop drawings from the approved design, reviewed for accuracy, constructability and consultant comments. BBS checked against the approved drawings.</div></div></div>
+ </div>
+ <div class="sub2">SHEET SAMPLES</div>
+ <div class="sheets">
+  <article class="sheet"><div class="shot"><img src="img/full1.png" alt="Reinforcement detail"><div class="tag">DETAIL</div><div class="zoom"><img src="img/zoom1.png" alt=""></div></div>
+   <div class="n">01</div><h3>Beam reinforcement</h3><p>Beam details 12 to 16 at level +167.950, sections from 20×50 to 20×75, every bar marked with its length and spacing.</p></article>
+  <article class="sheet"><div class="shot"><img src="img/full2.png" alt="Column detail"><div class="tag">DETAIL</div><div class="zoom"><img src="img/zoom2.png" alt=""></div></div>
+   <div class="n">02</div><h3>Columns and starters</h3><p>3 column types (C31, C36, C37) on a single level, detailed from footing up through the slab so the starters meet the cage without a site fix.</p></article>
+  <article class="sheet"><div class="shot"><img src="img/full7.png" alt="Tank detail"><div class="tag">DETAIL</div><div class="zoom"><img src="img/zoom7.png" alt=""></div></div>
+   <div class="n">03</div><h3>Sump and water tank</h3><p>Core detail B: 6 bar marks across diameters 10 to 25 mm, scheduled to 11.1 t of steel, the schedule matching the drawing.</p></article>
+ </div>
+ <div class="sub2" id="filesTitle" style="margin-top:34px">FULL SHEET FILES</div>
+ <p class="filesNote" id="filesNote">The same drawings as full PDF sets, exactly as issued. Click to download.</p>
+ <div class="files">
+  <a class="fitem" href="files/Sedra%202A%20-%20raft%20foundation%20shop%20drawings%20%2842%20sheets%20A1%29.pdf" download><b>Sedra 2A</b><span>Raft foundation reinforcement shop drawings</span><em dir="ltr">42 sheets · A1 · 12 MB</em></a>
+  <a class="fitem" href="files/Raft%20and%20footing%20reinforcement%20details%20%287%20sheets%20A1%29.pdf" download><b>Raft and footings</b><span>Reinforcement details and bar marks</span><em dir="ltr">7 sheets · A1 · 1.4 MB</em></a>
+  <a class="fitem" href="files/Site%20and%20key%20plans%20%285%20sheets%20A0%29.pdf" download><b>Site and key plans</b><span>Setting out, zones and key plans</span><em dir="ltr">5 sheets · A0 · 1.4 MB</em></a>
+  <a class="fitem" href="files/Column%20key%20plans%20footing%20to%20ground%20floor%20%289%20sheets%20A0%29.pdf" download><b>Column key plans</b><span>Shop drawing: columns from footing to ground floor</span><em dir="ltr">9 sheets · A0 · 3.9 MB</em></a>
+  <a class="fitem" href="files/Curved%20building%20-%20column%20and%20core%20details%20%285%20sheets%20A1%29.pdf" download><b>Curved building</b><span>Column and core details</span><em dir="ltr">5 sheets · A1 · 1.0 MB</em></a>
+  <a class="fitem" href="files/Slab%20and%20beam%20reinforcement%20plans%20%2810%20sheets%20A1%29.pdf" download><b>Slabs and beams</b><span>Reinforcement plans with bar marks</span><em dir="ltr">10 sheets · A1 · 2.0 MB</em></a>
+  <a class="fitem" href="files/I-City%20Podium%2004%20-%20beams%20and%20slab%20reinforcement%20%2810%20sheets%20A1%29.pdf" download><b>I-City Podium 04</b><span>Beams and slab reinforcement at +167.950</span><em dir="ltr">10 sheets · A1 · 2.0 MB</em></a>
+ </div>
+</div></section>
+
+<section class="sc" id="toolbox">
+<svg class="art" viewBox="0 0 420 320" fill="none" stroke="#e8a35c" stroke-width="1.6" stroke-linecap="round">
+ <g stroke-width="1.6">
+  <path d="M60 60h300v26H60z"/><path d="M60 60v210h26V86"/>
+ </g>
+ <g stroke-width="1.2" opacity=".8">
+  <path d="M84 100v14M124 100v14M164 100v14M204 100v14M244 100v14M284 100v14M324 100v14"/>
+ </g>
+ <g stroke-width="1.4">
+  <path d="M120 230l180-26 10 40-180 26z"/><path d="M140 236l150-22"/>
+ </g>
+ <g stroke-width="1.3" opacity=".85">
+  <path d="M300 300l-40-96M330 300l-30-96M360 300l-20-96"/>
+  <ellipse cx="282" cy="300" rx="10" ry="5"/><ellipse cx="314" cy="300" rx="10" ry="5"/><ellipse cx="348" cy="300" rx="10" ry="5"/>
+ </g>
+ <g stroke-width="1.2" opacity=".7"><path d="M40 300h360"/></g>
+</svg>
+<div class="in2">
+ <div class="eyebrow">TOOLBOX</div>
+ <h2>What the work is<br><i>built with.</i></h2>
+ <p class="note" style="margin-top:16px">Tap what you need, then send the list straight to my WhatsApp.</p>
+ <div class="tools">
+  <button type="button" class="tool" data-req="Shop drawings to ASD 2015" data-req-ar="لوحات تنفيذية على ASD 2015" aria-pressed="false"><i class="tick">+</i><svg viewBox="0 0 48 48"><path d="M6 40L30 8l10 8-24 32z"/><path d="M12 32l8 6"/></svg><b>ASD 2015</b><span>EGYPTIAN CODE</span></button>
+  <button type="button" class="tool" data-req="Revit model and sheets" data-req-ar="موديل ولوحات ريفيت" aria-pressed="false"><i class="tick">+</i><svg viewBox="0 0 48 48"><path d="M8 40V14l16-6 16 6v26"/><path d="M8 22h32M8 31h32M24 8v32"/></svg><b>Revit</b><span>MODEL + SHEETS</span></button>
+  <button type="button" class="tool" data-req="AutoCAD drafting" data-req-ar="رسم على أوتوكاد" aria-pressed="false"><i class="tick">+</i><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="2"/><path d="M6 18h36"/><path d="M16 26l-6 6 6 6M32 26l6 6-6 6"/></svg><b>AutoCAD</b><span>DRAFTING</span></button>
+  <button type="button" class="tool" data-req="Bar bending schedule (BBS)" data-req-ar="جدول ثني حديد (BBS)" aria-pressed="false"><i class="tick">+</i><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="2"/><path d="M6 20h36M18 10v28M30 10v28"/></svg><b>BBS</b><span>BAR SCHEDULES</span></button>
+  <button type="button" class="tool" data-req="Quantity take-off" data-req-ar="حصر كميات" aria-pressed="false"><i class="tick">+</i><svg viewBox="0 0 48 48"><path d="M10 38V22M20 38V14M30 38V26M40 38V10"/><path d="M6 42h36"/></svg><b>Take-off</b><span>QUANTITIES</span></button>
+ </div>
+ <div class="reqpanel" id="reqPanel" hidden>
+ <div class="rq-head"><span>REQUEST LIST</span><button type="button" id="reqClear">CLEAR</button></div>
+ <div class="rq-items" id="reqItems"></div>
+ <a class="rq-btn" id="reqWa" href="https://wa.me/201025035215" target="_blank" rel="noopener">Send on WhatsApp</a>
+ <a class="rq-btn ghost" id="reqMail" href="mailto:civilmohamedmansour15@gmail.com">Email instead</a>
+</div>
+ <p class="note" style="margin-top:26px">ASD 2015 for the design checks, Revit for the model, AutoCAD for the sheets, BBS and take-off for the steel.</p>
+</div></section>
+
+<section class="sc" id="contact"><div class="in2">
+ <div class="cnt">
+  <div>
+   <div class="eyebrow">AVAILABLE FOR FREELANCE · EGYPT</div>
+   <div class="big" style="margin-top:18px">Let's build it<br><i>on paper first.</i></div>
+   <div class="links">
+    <div class="phone-wrap">
+     <button class="phone-btn" id="phoneBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" style="stroke:#17110d;fill:none;stroke-width:1.6"><path d="M5 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span class="num">+20 102 503 5215</span></button>
+     <div class="phone-menu" id="phoneMenu">
+      <a href="https://wa.me/201025035215" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-12 7L4 20l1-4a8 8 0 1115-4z"/><path d="M9 10c0 3 2 5 5 5"/></svg><span>WhatsApp</span></a>
+      <a href="tel:+201025035215"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>Call</span></a>
+     </div>
+    </div>
+    <a href="mailto:civilmohamedmansour15@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 8l9 6 9-6"/></svg>civilmohamedmansour15@gmail.com</a>
+    <a href="https://www.linkedin.com/in/mohamed-mansour-8b3b65176" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.5M11 17v-4a2 2 0 014 0v4"/></svg>LINKEDIN</a>
+   </div>
+   <div class="foot"><div>MOHAMED MANSOUR — CIVIL TECHNICAL OFFICE</div><div>CAIRO, EG</div></div>
+  </div>
+  <img class="pic" src="img/mohamed-cartoon.png" alt="Mohamed Mansour">
+ </div>
+</div></section>
+
+
+<nav class="dock" aria-label="Sections">
+  <button class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg><span class="dl">HOME</span></button>
+  <button><svg viewBox="0 0 24 24"><path d="M4 19V8l8-4 8 4v11"/><path d="M9 19v-6h6v6"/></svg><span class="dl">EXPERIENCE</span></button>
+  <button><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9h18M8 5v14"/></svg><span class="dl">PROJECTS</span></button>
+  <button><svg viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 01-5 5L6 14l-2-2 3.5-3.5a4 4 0 015-5l-1.8 1.8 2.2 2.2z"/><path d="M13 13l5 5-2 2-5-5"/></svg><span class="dl">TOOLBOX</span></button>
+  <button><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 8l9 6 9-6"/></svg><span class="dl">CONTACT</span></button>
+</nav>
+<button type="button" class="langbtn" id="langBtn" aria-label="Switch language">AR</button>
+<div class="pick">CLICK ANYTHING IN THE SCENE</div>
+<div class="hint">MOHAMED MANSOUR · CAIRO, EG</div>
+
+<script>
+const dock=document.querySelectorAll('.dock button');
+const scenes={0:null,1:'experience',2:'projects',3:'toolbox',4:'contact'};
+function go(i){
+  dock.forEach((b,k)=>b.classList.toggle('on',k===i));
+  document.querySelectorAll('.sc').forEach(el=>el.classList.remove('on'));
+  const id=scenes[i]; if(id){const el=document.getElementById(id);el.classList.add('on','enter');el.scrollTop=0;setTimeout(()=>el.classList.remove('enter'),720);}
+  document.body.dataset.scene=i;
+  document.body.classList.toggle('scene-open',!!id);
+}
+dock.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+const stage=document.querySelector('.stage');
+document.querySelectorAll('.hot').forEach(el=>{
+  el.addEventListener('click',()=>{
+    const i=+el.dataset.go;
+    stage.classList.add('zoom');
+    setTimeout(()=>{go(i);stage.classList.remove('zoom');},220);
+  });
+  el.addEventListener('mouseenter',()=>{const t=el.querySelector('.lb');if(t)el.setAttribute('aria-label',t.textContent);});
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){go(0);const m=document.getElementById('phoneMenu');m&&m.classList.remove('open')}});
+const pb=document.getElementById('phoneBtn'),pm=document.getElementById('phoneMenu');
+if(pb&&pm){pb.addEventListener('click',e=>{e.stopPropagation();const o=pm.classList.toggle('open');pb.setAttribute('aria-expanded',o)});document.addEventListener('click',()=>{pm.classList.remove('open');pb.setAttribute('aria-expanded','false')});}
+const reqBtns=[...document.querySelectorAll('.tool[data-req]')];
+const reqPanel=document.getElementById('reqPanel'),reqItems=document.getElementById('reqItems');
+const reqWa=document.getElementById('reqWa'),reqMail=document.getElementById('reqMail'),reqClear=document.getElementById('reqClear');
+function reqSelected(){return reqBtns.filter(b=>b.classList.contains('on'))}
+function reqText(){
+  const items=reqSelected().map(b=>b.dataset.req);
+  const ar=document.documentElement.lang==='ar';
+  if(ar)return 'أهلاً محمد، شفت البورتفوليو وحابب أطلب:\n'+items.map((t,i)=>(i+1)+'. '+t).join('\n')+'\n\nالمشروع: \nمحتاجه إمتى: ';
+  return 'Hello Mohamed, I found your portfolio and I would like to request:\n'+items.map((t,i)=>(i+1)+'. '+t).join('\n')+'\n\nProject: \nNeeded by: ';
+}
+function renderReq(){
+  const sel=reqSelected();
+  if(!sel.length){reqPanel.hidden=true;return}
+  const wasHidden=reqPanel.hidden;
+  reqPanel.hidden=false;
+  if(wasHidden&&window.innerWidth<=820){setTimeout(()=>reqPanel.scrollIntoView({block:'center'}),60)}
+  reqItems.innerHTML='';
+  sel.forEach(b=>{const c=document.createElement('span');c.className='rq-chip';c.textContent=b.dataset.req;c.title='Remove';c.addEventListener('click',()=>{b.classList.remove('on');b.setAttribute('aria-pressed','false');renderReq()});reqItems.appendChild(c)});
+  const t=reqText();
+  reqWa.href='https://wa.me/201025035215?text='+encodeURIComponent(t);
+  reqMail.href='mailto:civilmohamedmansour15@gmail.com?subject='+encodeURIComponent('Request from your portfolio')+'&body='+encodeURIComponent(t);
+}
+reqBtns.forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on?'true':'false');renderReq()}));
+if(reqClear)reqClear.addEventListener('click',()=>{reqBtns.forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')});renderReq()});
+
+const AR_TEXT={
+ ".hero-txt .k": "مهندس مكتب فني — مدني",
+ ".hero-txt h1": "محمد<br><i>منصور</i>",
+ ".hero-txt .sub": "لوحات تنفيذية وجداول حديد وكميات، مرسومة بحيث الموقع يبني منها مباشرة.",
+ ".hero-txt .rule div:nth-child(1) span": "سنوات خبرة",
+ ".hero-txt .rule div:nth-child(2) span": "طن حديد تسليح",
+ ".hero-txt .rule div:nth-child(3) span": "كود التصميم",
+ ".dock button:nth-child(1) .dl": "الرئيسية",
+ ".dock button:nth-child(2) .dl": "الخبرة",
+ ".dock button:nth-child(3) .dl": "المشاريع",
+ ".dock button:nth-child(4) .dl": "الأدوات",
+ ".dock button:nth-child(5) .dl": "تواصل",
+ ".pick": "اضغط على أي عنصر في المشهد",
+ ".hint": "محمد منصور · القاهرة، مصر",
+ "#experience .eyebrow": "الخبرة",
+ "#experience h2": "4+ سنوات من<br><i>الرسم الصح.</i>",
+ "#experience .lead": "كل سيخ له علامة، وكل علامة لها شكل، وكل شكل له مكان. كمرات وأعمدة ولبشة وقلوب، مراجَعة قبل ما توصل للموقع.",
+ "#experience .rule div:nth-child(1) span": "سنوات خبرة",
+ "#experience .rule div:nth-child(2) span": "طن حديد تسليح",
+ "#experience .rule div:nth-child(3) span": "كود التصميم",
+ "#experience .node:nth-child(1) em": "المكتب",
+ "#experience .node:nth-child(1) b": "مكتب فني، 4+ سنوات",
+ "#experience .node:nth-child(1) span": "لوحات تنفيذية وتفاصيل للخرسانة المسلحة: كمرات، أعمدة، لبشة، قلوب وخزانات.",
+ "#experience .node:nth-child(2) em": "اللوحة",
+ "#experience .node:nth-child(2) b": "مرسومة عشان تتبني",
+ "#experience .node:nth-child(2) span": "قطاعات وعلامات أسياخ وأطوال ومسافات، بحيث الحداد يشتغل من اللوحة مباشرة.",
+ "#experience .node:nth-child(3) em": "الجدول",
+ "#experience .node:nth-child(3) b": "جداول حديد وكميات",
+ "#experience .node:nth-child(3) span": "جداول ثني حديد مطابقة للرسمة، وأوزان الصلب محسوبة منها.",
+ "#experience .node:nth-child(4) em": "التدريب",
+ "#experience .node:nth-child(4) b": "الشهادات والأدوات",
+ "#experience .node:nth-child(4) span": "شهادات تصميم إنشائي وشوب دروينج ومكتب فني (من 2021 إلى 2022). ودبلومة Structure BIM — م. عمرو القميري، لسه جارية. الأدوات اليومية: ASD 2015 على الكود المصري، وريفيت (Revit) للموديل.",
+ "#projects .eyebrow": "المشاريع",
+ "#projects h2": "رسومات<br><i>بقت مباني.</i>",
+ "#projects .prow:nth-child(1) .pm": "العاصمة الإدارية الجديدة · ELFRANCIA LION GROS",
+ "#projects .prow:nth-child(1) .pd": "لوحات تنفيذية ورسومات كما نُفّذ وجداول ثني حديد. حوالي 1,700 طن حديد محصورة، بتنسيق مع الاستشاري والموقع ومقاولي الباطن.",
+ "#projects .prow:nth-child(2) .pm": "6 أكتوبر · AL-SHOROUK CONSTRUCTION",
+ "#projects .prow:nth-child(2) .pd": "لاجون (35 قطعة) وبوديوم 04 (12 قطعة): لوحات تنفيذية، استفسارات فنية (RFIs)، مذكرات طريقة تنفيذ وجداول حديد. وفواتير مقاولي الباطن من الكميات المحصورة.",
+ "#projects .prow:nth-child(3) .pm": "القاهرة الجديدة · CONNECT ENGINEERS GROUP",
+ "#projects .prow:nth-child(3) .pd": "لوحات تنفيذية إنشائية من التصميم المعتمد، مراجعة للدقة وقابلية التنفيذ وملاحظات الاستشاري. وجداول الحديد مراجَعة على الرسومات المعتمدة.",
+ ".sub2": "نماذج لوحات",
+ ".sheet:nth-child(1) h3": "تسليح كمرات",
+ ".sheet:nth-child(1) p": "تفاصيل كمرات 12 إلى 16 عند منسوب +167.950، قطاعات من 20×50 إلى 20×75، وكل سيخ مكتوب عليه طوله والمسافة بينه وبين اللي جنبه.",
+ ".sheet:nth-child(2) h3": "أعمدة وبدايات أسياخ",
+ ".sheet:nth-child(2) p": "3 أنواع أعمدة (C31، C36، C37) على منسوب واحد، مفصّلة من القاعدة لحد البلاطة، وبدايات الأسياخ متظبطة على القفص قبل الصب عشان الحداد ميعملش تعديل في الموقع.",
+ ".sheet:nth-child(3) h3": "بيارة وخزان مياه",
+ ".sheet:nth-child(3) p": "تفصيلة قلب B: 6 علامات أسياخ بأقطار من 10 إلى 25 مم، بجدول يصل إلى 11.1 طن حديد، والجدول مطابق للرسمة.",
+ "#toolbox .eyebrow": "الأدوات",
+ "#toolbox h2": "الشغل بيتبني<br><i>بإيه.</i>",
+ "#toolbox p.note[style*=\"16px\"]": "اضغط على اللي محتاجه، وابعت اللستة على واتساب على طول.",
+ ".tool:nth-child(1) span": "كود مصري",
+ ".tool:nth-child(2) span": "موديل + لوحات",
+ ".tool:nth-child(3) span": "رسم",
+ ".tool:nth-child(4) span": "جداول حديد",
+ ".tool:nth-child(5) span": "كميات",
+ "#toolbox p.note[style*=\"26px\"]": "ASD 2015 لمراجعة التصميم، ريفيت (Revit) للموديل، أوتوكاد (AutoCAD) للوحات، وجداول الحديد والحصر للصلب.",
+ ".rq-head span": "لستة الطلب",
+ "#reqClear": "مسح",
+ "#reqWa": "ابعت على واتساب",
+ "#reqMail": "أو بالإيميل",
+ "#contact .eyebrow": "متاح لأعمال فريلانس · مصر",
+ "#contact .big": "خلينا نبنيها<br><i>على ورق الأول.</i>",
+ "#contact .phone-menu a:nth-child(1) span": "واتساب",
+ "#contact .phone-menu a:nth-child(2) span": "اتصال",
+ "#contact .foot div:nth-child(1)": "محمد منصور — مكتب فني مدني",
+ "#contact .foot div:nth-child(2)": "القاهرة، مصر",
+ ".pdfbtn": "نزّل اللوحات (PDF)",
+ "#filesTitle": "ملفات اللوحات كاملة",
+ "#filesNote": "نفس اللوحات كملفات PDF كاملة، زي ما اتعملت بالظبط. اضغط للتحميل.",
+ ".files .fitem:nth-child(1) span": "لوحات تنفيذ تسليح اللبشة — 42 لوحة",
+ ".files .fitem:nth-child(2) span": "تفاصيل تسليح قواعد ولبشة مع علامات الأسياخ",
+ ".files .fitem:nth-child(3) span": "توقيع المحاور والمناطق ولوحات المفاتيح",
+ ".files .fitem:nth-child(4) span": "شوب دروينج: الأعمدة من القاعدة لدور الأرضي",
+ ".files .fitem:nth-child(5) span": "تفاصيل الأعمدة والقلوب في مبنى منحني",
+ ".files .fitem:nth-child(6) span": "لوحات تسليح البلاطات والكمرات بعلامات الأسياخ",
+ ".files .fitem:nth-child(7) span": "تسليح الكمرات والبلاطة عند منسوب +167.950"
+};
+const EN_ORIG={};
+(function(){for(const sel in AR_TEXT){document.querySelectorAll(sel).forEach((el,i)=>{const k=sel+'#'+i;if(!(k in EN_ORIG))EN_ORIG[k]=el.innerHTML;});}})();
+function applyLang(l){
+  const ar=(l==='ar');
+  document.documentElement.lang=ar?'ar':'en';
+  document.documentElement.dir=ar?'rtl':'ltr';
+  for(const sel in AR_TEXT){
+    document.querySelectorAll(sel).forEach((el,i)=>{
+      const k=sel+'#'+i;
+      if(!(k in EN_ORIG))EN_ORIG[k]=el.innerHTML;
+      el.innerHTML=ar?AR_TEXT[sel]:EN_ORIG[k];
+    });
+  }
+  document.querySelectorAll('.tool[data-req]').forEach(b=>{
+    if(!b.dataset.reqEn)b.dataset.reqEn=b.dataset.req;
+    b.dataset.req=ar?(b.dataset.reqAr||b.dataset.reqEn):b.dataset.reqEn;
+  });
+  const lb=document.getElementById('langBtn');if(lb)lb.textContent=ar?'EN':'AR';
+  document.body.classList.toggle('ar',ar);
+  document.querySelectorAll('.flipman').forEach(g=>g.setAttribute('transform',ar?'translate(1320,0) scale(-1,1)':''));
+  try{localStorage.setItem('pf-lang',l)}catch(e){}
+  if(typeof renderReq==='function')renderReq();
+}
+const langBtn=document.getElementById('langBtn');
+if(langBtn)langBtn.addEventListener('click',()=>applyLang(document.documentElement.lang==='ar'?'en':'ar'));
+try{const sv=localStorage.getItem('pf-lang');if(sv==='ar')applyLang('ar')}catch(e){}
+const h0=location.hash.slice(1);const i0=Object.values(scenes).indexOf(h0);if(i0>0)go(i0);
+</script>
+</body></html>
